@@ -25,10 +25,10 @@ export const data = {
           url: "/",
           isActive: true,
         },
-        {
-          title: "Campaign",
-          url: "#",
-        },
+        // {
+        //   title: "Campaign",
+        //   url: "#",
+        // },
       ],
     },
   ],
