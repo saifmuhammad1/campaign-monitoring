@@ -83,7 +83,7 @@ function DashBoard() {
               setSelectedCampaignId(row.id), setDialogType("view");
             }}
           >
-            <Eye />
+            <Eye className="h-4 w-4" />
           </Button>
           <Button
             size="sm"
@@ -91,7 +91,7 @@ function DashBoard() {
               setSelectedCampaignId(row.id), setDialogType("insight");
             }}
           >
-            <ChartNetwork />
+            <ChartNetwork className="h-4 w-4" />
           </Button>
           <Button
             size="sm"
@@ -99,7 +99,7 @@ function DashBoard() {
               setSelectedCampaignId(row.id), setDialogType("stream");
             }}
           >
-            <ChartBar />
+            <ChartBar className="h-4 w-4" />
           </Button>
         </div>
       ),
