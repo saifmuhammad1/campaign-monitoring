@@ -166,7 +166,7 @@ const CampaignGraph = ({
             {type == "stream" &&
               (loading ? (
                 <div className="h-64 flex items-center justify-center text-muted-foreground">
-                  Loading campaign insights...
+                  Loading campaign Stream...
                 </div>
               ) : (
                 insights && <CampaignBarChart insights={insights} />
@@ -177,7 +177,7 @@ const CampaignGraph = ({
           campaignData &&
           (loading ? (
             <div className="h-64 flex items-center justify-center text-muted-foreground">
-              Loading campaign insights...
+              Loading campaign ...
             </div>
           ) : (
             <CampaignViewCard campaign={campaignData} />
