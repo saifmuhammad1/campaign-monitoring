@@ -1,6 +1,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 export function CampaignInsightsCard({ insights }: { insights: any }) {
+  console.log(insights);
   return (
     <Card>
       <CardHeader>

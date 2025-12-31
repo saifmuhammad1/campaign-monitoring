@@ -123,7 +123,12 @@ const CampaignGraph = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            Campaign {type === "insight" ? "Insights" : " Insight Stream"}
+            Campaign{" "}
+            {type === "insight"
+              ? "Insights"
+              : type == "stream"
+              ? " Insight Stream"
+              : "View"}
           </DialogTitle>
         </DialogHeader>
         {type != "view" && (

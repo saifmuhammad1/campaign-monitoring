@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { CustomeTable, type Column } from "./dashboardContainer";
-import type { Campaign } from "@/types/dashboarTypes";
-import { getCampaigns } from "@/service/dashboard/dashboradService";
+import type {
+  AggregateCampaignInsights,
+  Campaign,
+} from "@/types/dashboarTypes";
+import {
+  getCampaignInsights,
+  getCampaigns,
+} from "@/service/dashboard/dashboradService";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/helperCompoenets";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +24,7 @@ function DashBoard() {
   const [dialogType, setDialogType] = useState<"insight" | "stream" | "view">(
     "view"
   );
+  const [insightsData, setInsightsData] = useState<AggregateCampaignInsights>();
   const getCampaignData = async () => {
     try {
       const respone = await getCampaigns();
@@ -30,8 +37,21 @@ function DashBoard() {
     }
   };
 
+  const getInsigtsData = async () => {
+    try {
+      const respone = await getCampaignInsights();
+      console.log(respone.data.insights);
+      if (respone.status) {
+        setInsightsData(respone.data.insights);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     getCampaignData();
+    getInsigtsData();
   }, []);
 
   const campaignColumns: Column<Campaign>[] = [
@@ -111,7 +131,7 @@ function DashBoard() {
       <div className="flex flex-col gap-3">
         <div className="flex flex-row gap-2">
           <CampaignBudgetBarChart campaigns={campaignData} />
-          <CampaignInsightsCard insights={insights} />
+          {insightsData && <CampaignInsightsCard insights={insightsData} />}
         </div>
         <CustomeTable
           columns={campaignColumns}
